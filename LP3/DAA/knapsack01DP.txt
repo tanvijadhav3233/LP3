@@ -1,0 +1,50 @@
+import java.util.Scanner;
+
+public class ZeroOneKnapsack {
+
+    // Function to solve 0-1 Knapsack problem using DP
+    public static int knapsack(int[] values, int[] weights, int n, int capacity) {
+        int[][] dp = new int[n + 1][capacity + 1];
+
+        // Build DP table
+        for (int i = 0; i <= n; i++) {
+            for (int w = 0; w <= capacity; w++) {
+                if (i == 0 || w == 0) {
+                    dp[i][w] = 0;  // base case
+                } else if (weights[i - 1] <= w) {
+                    dp[i][w] = Math.max(values[i - 1] + dp[i - 1][w - weights[i - 1]], dp[i - 1][w]);
+                } else {
+                    dp[i][w] = dp[i - 1][w];
+                }
+            }
+        }
+
+        return dp[n][capacity];  // maximum value
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
+
+        int[] values = new int[n];
+        int[] weights = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter value of item " + (i + 1) + ": ");
+            values[i] = sc.nextInt();
+            System.out.print("Enter weight of item " + (i + 1) + ": ");
+            weights[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter knapsack capacity: ");
+        int capacity = sc.nextInt();
+
+        int maxValue = knapsack(values, weights, n, capacity);
+        System.out.println("Maximum value in knapsack = " + maxValue);
+
+        sc.close();
+    }
+}

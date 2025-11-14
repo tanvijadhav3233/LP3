@@ -1,0 +1,14 @@
+import numpy as np
+def gradient_descent(starting_point, learning_rate, num_iterations):
+    #Data Operation:Basic Input Validation
+    if not isinstance(starting_point, (int, float)):
+        raise ValueError("Starting point must be a number.")
+
+    x = starting_point
+    for i in range(num_iterations):
+        gradient = 2 * (x + 3)
+        x = x - learning_rate * gradient
+        print(f"Iteration {i+1}: x={x:.4f}, f(x)={(x+3)**2:.4f}")
+    return x
+min_x = gradient_descent(starting_point=0, learning_rate=0.1, num_iterations=10)
+print("Local minimum occurs at x=",min_x)

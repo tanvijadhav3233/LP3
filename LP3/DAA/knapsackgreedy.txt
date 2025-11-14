@@ -1,0 +1,70 @@
+import java.util.*;
+
+public class FractionalKnapsack {
+
+    // Inner class for items
+    static class Item {
+        int value, weight;
+
+        Item(int value, int weight) {
+            this.value = value;
+            this.weight = weight;
+        }
+    }
+
+    // Function to solve fractional knapsack
+    public static double getMaxValue(int capacity, Item[] items) {
+        // Sort items by value-to-weight ratio in descending order
+        Arrays.sort(items, (a, b) -> {
+            double r1 = (double) a.value / a.weight;
+            double r2 = (double) b.value / b.weight;
+            return Double.compare(r2, r1); // descending
+        });
+
+        double totalValue = 0.0;
+        int remainingCapacity = capacity;
+
+        for (Item item : items) {
+            if (remainingCapacity == 0) break;
+
+            if (item.weight <= remainingCapacity) {
+                // Take whole item
+                totalValue += item.value;
+                remainingCapacity -= item.weight;
+            } else {
+                // Take fraction of item
+                double fraction = (double) remainingCapacity / item.weight;
+                totalValue += item.value * fraction;
+                remainingCapacity = 0;
+            }
+        }
+
+        return totalValue;
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
+
+        Item[] items = new Item[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter value of item " + (i + 1) + ": ");
+            int value = sc.nextInt();
+            System.out.print("Enter weight of item " + (i + 1) + ": ");
+            int weight = sc.nextInt();
+            items[i] = new Item(value, weight);
+        }
+
+        System.out.print("Enter knapsack capacity: ");
+        int capacity = sc.nextInt();
+
+        double maxValue = getMaxValue(capacity, items);
+        System.out.println("Maximum value in knapsack = " + maxValue);
+
+        sc.close();
+    }
+}

@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+public class NQueens {
+
+    // Function to print the board
+    public static void printBoard(int[][] board, int n) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+
+    // Check if placing a queen at (row, col) is safe
+    public static boolean isSafe(int[][] board, int row, int col, int n) {
+        // Check column
+        for (int i = 0; i < row; i++)
+            if (board[i][col] == 1) return false;
+
+        // Check upper-left diagonal
+        for (int i = row - 1, j = col - 1; i >= 0 && j >= 0; i--, j--)
+            if (board[i][j] == 1) return false;
+
+        // Check upper-right diagonal
+        for (int i = row - 1, j = col + 1; i >= 0 && j < n; i--, j++)
+            if (board[i][j] == 1) return false;
+
+        return true;
+    }
+
+    // Solve n-Queens problem using backtracking
+    public static boolean solveNQueens(int[][] board, int row, int n) {
+        if (row >= n) return true; // all queens placed
+
+        // Skip row if first queen is placed there
+        if (row == 0) return solveNQueens(board, row + 1, n);
+
+        for (int col = 0; col < n; col++) {
+            if (isSafe(board, row, col, n)) {
+                board[row][col] = 1; // place queen
+                if (solveNQueens(board, row + 1, n)) return true;
+                board[row][col] = 0; // backtrack
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter size of the board (n): ");
+        int n = sc.nextInt();
+        int[][] board = new int[n][n];
+
+        System.out.print("Enter row of first queen (0-based index): ");
+        int firstRow = sc.nextInt();
+        System.out.print("Enter column of first queen (0-based index): ");
+        int firstCol = sc.nextInt();
+
+        // Place the first queen
+        board[firstRow][firstCol] = 1;
+
+        if (solveNQueens(board, 0, n)) {
+            System.out.println("n-Queens solution with first queen placed at (" + firstRow + ", " + firstCol + "):");
+            printBoard(board, n);
+        } else {
+            System.out.println("No solution exists with the first queen placed at that position.");
+        }
+
+        sc.close();
+    }
+}
